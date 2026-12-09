@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawx Chat — Chat freely. Stay private.</title>
+<meta name="description" content="Pawx Chat is a private, fast Android chat app. End-to-end encrypted messages, clear calls, status with music, stickers, GIFs and 90 GB hidden cloud storage. Free forever.">
+<meta property="og:title" content="Pawx Chat — Chat freely. Stay private.">
+<meta property="og:description" content="Private messages, clear calls, status, stickers and 90 GB hidden cloud storage. Download free for Android.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233585c9'/%3E%3Cstop offset='.55' stop-color='%236941c6'/%3E%3Cstop offset='1' stop-color='%23dd2590'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cg fill='white'%3E%3Cellipse cx='50' cy='63' rx='19' ry='15'/%3E%3Cellipse cx='24' cy='44' rx='8' ry='11' transform='rotate(-18 24 44)'/%3E%3Cellipse cx='41' cy='33' rx='8' ry='12' transform='rotate(-6 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='8' ry='12' transform='rotate(6 59 33)'/%3E%3Cellipse cx='76' cy='44' rx='8' ry='11' transform='rotate(18 76 44)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#000;--panel:#101116;--card:#141519;--line:#1e2027;--line2:#26282f;
+  --text:#fff;--muted:#aab2c0;--dim:#8b93a1;--blue:#087bff;--sky:#62b4ff;
+  --pink:#f670c7;--violet:#9e77ed;--grad:linear-gradient(90deg,#f670c7,#6941c6,#087bff);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+section{padding:84px 0}
+h2{font-size:42px;font-weight:900;letter-spacing:-.5px;line-height:1.12}
+h2 .grad,.grad{background:linear-gradient(90deg,#f670c7,#9e77ed,#62b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;line-height:1.6;margin-top:16px;max-width:680px}
+.kicker{color:var(--sky);font-weight:800;font-size:13px;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:16px}
+svg{display:block}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(16px);border-bottom:1px solid #14151b}
+.nav-in{display:flex;align-items:center;gap:14px;padding:18px 0}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#3585c9,#6941c6,#dd2590);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:28px;height:28px;fill:#fff}
+.brand{font-size:22px;font-weight:900}
+.links{margin-left:auto;display:flex;gap:34px;color:#c8cdd6;font-weight:700;font-size:15px}
+.links a:hover{color:#fff}
+.dlbtn{background:var(--blue);color:#fff;padding:13px 26px;border-radius:99px;font-weight:800;font-size:15px;flex:none;transition:transform .15s,background .15s}
+.dlbtn:hover{background:#1a8aff;transform:translateY(-1px)}
+
+/* Hero */
+.hero{position:relative;padding:64px 0 40px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 460px at 82% 30%,rgba(105,65,198,.28),transparent 65%),radial-gradient(560px 380px at 8% 12%,rgba(53,133,201,.16),transparent 65%);pointer-events:none}
+.hero-in{position:relative;display:flex;align-items:center;gap:60px}
+.left{flex:1;min-width:0}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--line2);padding:9px 18px;border-radius:99px;color:var(--sky);font-weight:800;font-size:13.5px}
+h1{font-size:64px;line-height:1.05;font-weight:900;letter-spacing:-1px;margin:24px 0 18px}
+.sub{color:var(--muted);font-size:19px;line-height:1.55;max-width:560px}
+.cta{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap}
+.big{height:62px;padding:0 36px;border-radius:99px;display:inline-flex;align-items:center;gap:11px;font-weight:900;font-size:17px;transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big.main{background:var(--grad);color:#fff;box-shadow:0 16px 40px rgba(105,65,198,.4)}
+.big.ghost{border:2px solid #2a2d34;color:#fff}
+.meta{margin-top:20px;color:var(--dim);font-size:14px;font-weight:700}
+
+/* Phone mockups */
+.phone{width:320px;height:650px;background:#0b0c10;border:3px solid #2a2d34;border-radius:44px;padding:18px;flex:none;box-shadow:0 40px 100px rgba(105,65,198,.35);overflow:hidden}
+.hero .phone{transform:rotate(3deg);animation:phoneFloat 6s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-9px)}}
+.phdr{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:19px;padding:2px 4px}
+.phdr .paw{width:24px;height:24px;fill:#fff}
+.phdr .orbit{width:24px;height:24px;color:var(--sky)}
+.stories{display:flex;gap:12px;margin:18px 0 14px}
+.st{width:46px;height:46px;border-radius:50%;flex:none;position:relative;padding:2.5px;background:conic-gradient(from var(--a,0deg),#f670c7,#9e77ed,#62b4ff,#32d583,#f670c7);animation:storyFloat 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.st svg,.av svg{width:100%;height:100%;border-radius:50%;display:block}
+.st::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#32d583;border:2.5px solid #0b0c10}
+@keyframes storyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.search{background:#1b1d23;border-radius:99px;padding:12px 18px;color:var(--dim);font-size:14px;display:flex;gap:9px;align-items:center;margin-bottom:14px}
+.search .ic{width:17px;height:17px}
+.chips{display:flex;gap:6px;margin-bottom:16px}
+.chip{padding:7px 12px;white-space:nowrap;border-radius:99px;background:#1b1d23;color:var(--dim);font-weight:800;font-size:13px}
+.chip.on{background:var(--blue);color:#fff}
+.row{display:flex;gap:13px;min-width:0}.row>div:nth-child(2){min-width:0;flex:1}.row{display:flex;gap:13px;align-items:center;background:var(--card);border-radius:20px;padding:13px;margin-bottom:11px}
+.av{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)}
+.row{transition:transform .18s,background .18s}.row:hover{transform:translateX(3px);background:#191b21}
+.typing{display:inline-flex;gap:3px;vertical-align:middle;margin-left:2px}.typing i{width:5px;height:5px;border-radius:50%;background:#62b4ff;animation:tdot 1.1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.miniwave{display:inline-flex;gap:2px;align-items:center;vertical-align:middle;margin-left:5px}.miniwave i{width:3px;border-radius:99px;background:#62b4ff;animation:wv 1s ease-in-out infinite}.miniwave i:nth-child(2){animation-delay:.12s}.miniwave i:nth-child(3){animation-delay:.24s}.miniwave i:nth-child(4){animation-delay:.36s}.miniwave i:nth-child(5){animation-delay:.48s}
+@keyframes wv{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.25)}}
+.rname{font-weight:800;font-size:15px}.rsub{color:var(--dim);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rtime{margin-left:auto;text-align:right;flex:none}
+.rtime .t{color:var(--dim);font-size:12px;font-weight:700}
+.unread{margin:6px 0 0 auto;background:var(--blue);width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.bnav{margin-top:16px;background:#17181f;border:1px solid var(--line2);border-radius:99px;display:flex;justify-content:space-around;padding:13px 8px;color:var(--dim)}
+.bnav .ic{width:23px;height:23px}
+.bnav .on{color:var(--sky)}
+
+/* Features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .18s,border-color .18s}
+.feat:hover{transform:translateY(-4px);border-color:#2c2f3a}
+.fic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ft{font-weight:900;font-size:17px}.fs{color:var(--dim);font-size:14px;margin-top:7px;line-height:1.55}
+
+/* Screenshots */
+.shots{background:linear-gradient(180deg,#000,#0a0b12 30%,#0a0b12 70%,#000)}
+.shot-grid{display:flex;gap:34px;margin-top:52px;overflow-x:auto;padding:10px 4px 26px;scrollbar-width:none}
+.shot-grid::-webkit-scrollbar{display:none}
+.shot{flex:none;text-align:center}
+.shot .phone{width:272px;height:560px;transform:none;margin:0 auto}
+.shot .stories{margin:13px 0 11px}.shot .search{margin-bottom:11px;padding:10px 16px}.shot .row{padding:10px 12px;margin-bottom:9px}.shot .bnav{margin-top:11px;padding:10px 8px}
+.shot .bub{padding:8px 12px;margin-bottom:7px;font-size:13px;line-height:1.35}.shot .bub .bt{margin-top:2px}.shot .bub.typing-bub{padding:10px 14px}.shot .composer{margin-top:8px}.shot .comp-in{padding:10px 16px}.shot .send{width:40px;height:40px}
+.shot .status-img{height:282px}.shot .music-bar{margin-top:11px;padding:11px 13px}
+.shot figcaption{margin-top:20px;font-weight:900;font-size:16px}
+.shot .cap{color:var(--dim);font-size:13.5px;margin-top:5px}
+/* conversation mock */
+.bub{max-width:78%;padding:11px 15px;border-radius:20px;font-size:14px;line-height:1.45;margin-bottom:10px;text-align:left;animation:bubPop .55s cubic-bezier(.34,1.4,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes bubPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.bub.typing-bub{display:inline-flex;gap:5px;padding:15px 17px}.bub.typing-bub i{width:7px;height:7px;border-radius:50%;background:#aab2c0;animation:tdot 1.1s infinite}.bub.typing-bub i:nth-child(2){animation-delay:.15s}.bub.typing-bub i:nth-child(3){animation-delay:.3s}
+.bub.them{background:#26282f;border-bottom-left-radius:7px}
+.bub.me{background:linear-gradient(140deg,#3585c9,#1d6cb4);border-bottom-right-radius:7px;margin-left:auto}
+.bub .bt{display:block;text-align:right;font-size:11px;opacity:.75;margin-top:4px}
+.composer{display:flex;gap:10px;align-items:center;margin-top:14px}
+.comp-in{flex:1;background:#1b1d23;border-radius:99px;padding:13px 18px;color:var(--dim);font-size:14px;text-align:left}
+.send{width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.send .ic{width:20px;height:20px;color:#fff}
+/* status mock */
+.status-img{height:330px;border-radius:26px;background:linear-gradient(160deg,#f0a6c0,#c94f7c 45%,#6941c6);background-size:180% 180%;position:relative;overflow:hidden;animation:statusPan 7s ease-in-out infinite alternate}
+@keyframes statusPan{from{background-position:0% 0%}to{background-position:100% 100%}}
+.status-img .orb{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.14) 62%,transparent 72%);animation:orbFloat 4.5s ease-in-out infinite}
+.status-img .note{position:absolute;z-index:3;color:#fff;background:rgba(20,10,30,.38);border:1px solid rgba(255,255,255,.35);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);animation:noteFloat 3.8s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.status-img .note .ic{width:34px;height:34px}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.06)}}
+@keyframes noteFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-13px) rotate(7deg)}}
+.status-face{position:absolute;z-index:2;left:50%;top:44%;width:128px;height:128px;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.85);box-shadow:0 24px 50px rgba(0,0,0,.35);animation:faceBob 4s ease-in-out infinite}
+.status-face svg{width:100%;height:100%}
+@keyframes faceBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-54%)}}
+.status-img::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.5),transparent 34%),radial-gradient(circle at 16% 86%,rgba(0,0,0,.32),transparent 46%)}
+.music-bar{margin-top:14px;background:var(--card);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;text-align:left}
+.music-cover{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#f6c177,#d97706);display:flex;align-items:center;justify-content:center;flex:none;color:#fff;animation:coverPulse 2.2s ease-in-out infinite}@keyframes coverPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07) rotate(-2deg)}}
+.wave{display:flex;gap:3px;align-items:center;margin-top:7px}
+.wave i{width:4px;border-radius:99px;background:#2a2d34;transform-origin:center;animation:wv 1.15s ease-in-out infinite}.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
+.wave i.on{background:var(--blue)}
+/* cloud mock */
+.cloud-hero{background:linear-gradient(140deg,#3585c9,#6941c6,#dd2590);border-radius:24px;padding:20px;text-align:center}
+.cloud-hero .big-n{font-size:34px;font-weight:900}
+.cloud-hero .sm{opacity:.88;font-size:13px;margin-top:4px}
+.bar{height:9px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;animation:barGrow 1.4s cubic-bezier(.22,1,.36,1) both}@keyframes barGrow{from{width:0}}
+.acc{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 14px;margin-top:11px;text-align:left}
+.acc .av{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;position:relative}
+.acc .av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234285f4' d='M7 18.5h9.5a4.2 4.2 0 0 0 .9-8.3A6 6 0 0 0 5.8 12 3.6 3.6 0 0 0 7 18.5Z'/%3E%3C/svg%3E") center/10px no-repeat;border:2px solid #141519}
+.acc .an{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:158px}.acc .as{color:var(--dim);font-size:12px;margin-top:2px}
+.acc .ok{margin-left:auto;color:#32d583;flex:none}
+.acc .ok .ic{width:19px;height:19px}
+/* wallpaper mock */
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.wall{aspect-ratio:.74;border-radius:15px;position:relative;overflow:hidden;background-size:170% 170%!important;animation:wallPan 6s ease-in-out infinite alternate;animation-delay:var(--d,0s);transition:transform .18s}
+.wall:hover{transform:scale(1.045)}
+@keyframes wallPan{from{background-position:0% 0%}to{background-position:100% 100%}}
+.wall span{position:absolute;bottom:7px;left:9px;font-size:10.5px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.wall.on{outline:3px solid var(--blue);outline-offset:-3px}
+
+/* Install */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .num{width:46px;height:46px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:18px}
+.step h3{font-size:19px;font-weight:900}
+.step p{color:var(--dim);font-size:14.5px;line-height:1.6;margin-top:9px}
+.note{margin-top:22px;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:18px 22px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.note b{color:#fff}
+
+/* Privacy */
+.priv{display:flex;gap:60px;align-items:center}
+.priv-list{flex:1;display:grid;gap:14px;margin-top:8px}
+.priv-item{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.priv-item .fic{margin:0;flex:none}
+.priv-item h3{font-size:16.5px;font-weight:900}
+.priv-item p{color:var(--dim);font-size:14px;line-height:1.55;margin-top:5px}
+.shield-art{flex:none;width:340px;height:340px;border-radius:44px;background:radial-gradient(circle at 30% 22%,rgba(98,180,255,.35),transparent 55%),radial-gradient(circle at 78% 84%,rgba(221,37,144,.3),transparent 55%),#0d0e15;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.shield-art svg{width:150px;height:150px;color:var(--sky);fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* FAQ */
+.faq{max-width:820px;margin-top:44px;display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+summary{font-weight:900;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:20px;height:20px;color:var(--dim);flex:none;transition:transform .2s}
+details[open ] summary .ic{transform:rotate(180deg)}
+details p{color:var(--muted);font-size:15px;line-height:1.65;margin-top:13px}
+details a{color:var(--sky);font-weight:700}
+
+/* CTA + footer */
+.final{text-align:center;background:radial-gradient(680px 360px at 50% 0%,rgba(105,65,198,.3),transparent 70%)}
+.final .cta{justify-content:center}
+footer{border-top:1px solid #14151b;padding:44px 0 52px}
+.foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.foot .links{margin-left:auto}
+.copy{color:var(--dim);font-size:13.5px;margin-top:24px;line-height:1.7}
+.copy a{color:var(--sky);font-weight:700}
+
+.shield-art svg{animation:shieldPulse 3.4s ease-in-out infinite}
+@keyframes shieldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+@media(max-width:1020px){
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .priv{flex-direction:column;align-items:stretch}
+  .shield-art{width:100%;height:250px}
+  h1{font-size:52px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 22px}
+  section{padding:60px 0}
+  .links{display:none}
+  .foot .links{display:flex;gap:22px;margin-left:0}
+  .hero{padding:40px 0 24px}
+  .hero-in{flex-direction:column;gap:44px;text-align:center}
+  .sub{margin:0 auto}
+  .cta{justify-content:center}
+  h1{font-size:44px}
+  h2{font-size:32px}
+  .hero .phone{transform:none;animation:none;width:min(320px,100%)}
+  .steps{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
+  .big{padding:0 28px;font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-paw" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="63" rx="19" ry="15"/>
+    <ellipse cx="24" cy="44" rx="8" ry="11" transform="rotate(-18 24 44)"/>
+    <ellipse cx="41" cy="33" rx="8" ry="12" transform="rotate(-6 41 33)"/>
+    <ellipse cx="59" cy="33" rx="8" ry="12" transform="rotate(6 59 33)"/>
+    <ellipse cx="76" cy="44" rx="8" ry="11" transform="rotate(18 76 44)"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.4l1.6 4.6-2.2 1.8a12.5 12.5 0 0 0 5.3 5.3l1.8-2.2L20 15.1v3.4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h9.5a4.2 4.2 0 0 0 .9-8.3A6 6 0 0 0 5.8 12 3.6 3.6 0 0 0 7 18.5Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.8-4.8 3.4 3.4 2.6-2.6L20.5 19"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18.2V6l11-2.2V16"/><circle cx="6.4" cy="18.2" r="2.6"/><circle cx="17.4" cy="16" r="2.6"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.3 14.2a5 5 0 0 0 7.4 0"/><circle cx="9" cy="9.6" r=".4" fill="currentColor"/><circle cx="15" cy="9.6" r=".4" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.4c0 4.6 3 7.9 7 9.6 4-1.7 7-5 7-9.6V5.8L12 3.2Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.4-4.4M12 15 7.6 10.6"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="19.6" cy="7.4" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 4.5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3.5V20l4-3.5H20a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.2 19.5a5.8 5.8 0 0 1 11.6 0"/><path d="M15.6 5.6a3.4 3.4 0 0 1 0 5.9M17.4 14.2a5.8 5.8 0 0 1 3.4 5.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.5 10.2 14.3M21 3.5 14.4 20.5l-4.2-6.2-6.2-4.2L21 3.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.2A9.6 9.6 0 0 1 12 5c5 0 8.4 4.4 9.5 7a13.6 13.6 0 0 1-3 3.6M6.1 7.4A13.4 13.4 0 0 0 2.5 12c1.1 2.6 4.5 7 9.5 7 1.5 0 2.9-.4 4.1-1"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.2M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+
+  <!-- Code-drawn DP avatars -->
+  <symbol id="av-sarah" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f7b7cd"/><circle cx="18" cy="18" r="15" fill="#fff" opacity=".28"/><circle cx="86" cy="78" r="20" fill="#c94f7c" opacity=".35"/><path d="M22 100c3-17 14-25 28-25s25 8 28 25Z" fill="#7b1e4f"/><circle cx="50" cy="47" r="24" fill="#f2c29b"/><path d="M25 48c-2-25 12-36 25-36s27 11 25 36c-1 10-5 17-9 21 3-15 1-27-6-34-8 5-21 5-28-1-5 8-6 20-3 34-3-4-4-11-4-20Z" fill="#3b2118"/><circle cx="41" cy="49" r="2.6" fill="#241612"/><circle cx="59" cy="49" r="2.6" fill="#241612"/><path d="M42 60c5 5 11 5 16 0" fill="none" stroke="#9b4a3a" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="58" r="4.5" fill="#f28bab" opacity=".75"/><circle cx="65" cy="58" r="4.5" fill="#f28bab" opacity=".75"/><circle cx="73" cy="24" r="5" fill="#fff"/><circle cx="73" cy="24" r="2.2" fill="#f6c177"/></symbol>
+  <symbol id="av-david" viewBox="0 0 100 100"><rect width="100" height="100" fill="#9ec9ec"/><circle cx="84" cy="16" r="17" fill="#fff" opacity=".3"/><path d="M18 100c4-18 16-27 32-27s28 9 32 27Z" fill="#1d4e79"/><path d="M42 78h16l-8 12Z" fill="#fff"/><circle cx="50" cy="46" r="24" fill="#c68863"/><path d="M26 43c1-18 11-28 24-28s23 10 24 28c-7-9-15-13-24-13s-17 4-24 13Z" fill="#17181d"/><path d="M34 62c4 11 10 16 16 16s12-5 16-16c-5 4-10 6-16 6s-11-2-16-6Z" fill="#26201d"/><circle cx="41" cy="48" r="2.6" fill="#1d130e"/><circle cx="59" cy="48" r="2.6" fill="#1d130e"/><path d="M43 59c4 3 10 3 14 0" fill="none" stroke="#7c4030" stroke-width="3" stroke-linecap="round"/><path d="M24 34c8-7 44-7 52 0l-4 7H28Z" fill="#087bff"/><rect x="42" y="24" width="16" height="8" rx="4" fill="#62b4ff"/></symbol>
+  <symbol id="av-group" viewBox="0 0 100 100"><rect width="100" height="100" fill="#b9dfa5"/><circle cx="50" cy="24" r="17" fill="#fff" opacity=".28"/><circle cx="31" cy="45" r="17" fill="#8a5a3b"/><path d="M13 43c1-13 8-20 18-20s17 7 18 20c-6-7-11-9-18-9s-12 2-18 9Z" fill="#17181d"/><circle cx="69" cy="45" r="17" fill="#f2c29b"/><path d="M51 46c0-15 8-23 18-23s18 8 18 23c-1 7-4 12-7 15 2-11 0-20-5-25-6 4-15 4-20 0-3 6-4 15-2 25-2-3-2-9-2-15Z" fill="#5a2d16"/><circle cx="50" cy="58" r="19" fill="#d99a6c"/><path d="M31 55c1-15 9-23 19-23s18 8 19 23c-6-8-12-11-19-11s-13 3-19 11Z" fill="#241612"/><path d="M8 100c3-15 12-22 23-22 6 0 11 2 15 6V100ZM92 100c-3-15-12-22-23-22-6 0-11 2-15 6v16ZM27 100c3-16 12-24 23-24s20 8 23 24Z" fill="#2f6b3a"/><circle cx="43" cy="59" r="2.2" fill="#241612"/><circle cx="57" cy="59" r="2.2" fill="#241612"/><path d="M43 68c4 4 10 4 14 0" fill="none" stroke="#7c4030" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="av-mom" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fbd38d"/><circle cx="16" cy="82" r="18" fill="#d97706" opacity=".28"/><path d="M20 100c4-17 15-25 30-25s26 8 30 25Z" fill="#9a4a12"/><circle cx="50" cy="47" r="24" fill="#e8b48c"/><circle cx="50" cy="20" r="11" fill="#4a2c1a"/><path d="M26 46c1-18 11-27 24-27s23 9 24 27c-7-10-14-14-24-14s-17 4-24 14Z" fill="#4a2c1a"/><circle cx="40" cy="49" r="8" fill="none" stroke="#5b3a24" stroke-width="2.6"/><circle cx="60" cy="49" r="8" fill="none" stroke="#5b3a24" stroke-width="2.6"/><path d="M48 49h4" stroke="#5b3a24" stroke-width="2.6"/><circle cx="40" cy="49" r="2.2" fill="#241612"/><circle cx="60" cy="49" r="2.2" fill="#241612"/><path d="M42 62c5 5 11 5 16 0" fill="none" stroke="#9b4a3a" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="82" r="4" fill="#f6c177"/></symbol>
+  <symbol id="av-jessica" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cdb4f6"/><circle cx="84" cy="82" r="19" fill="#6941c6" opacity=".32"/><path d="M21 100c3-17 14-25 29-25s26 8 29 25Z" fill="#4c2a85"/><circle cx="50" cy="47" r="24" fill="#8a5a3b"/><path d="M24 52c-3-27 11-40 26-40s29 13 26 40c-1 12-5 20-10 25 4-17 2-31-5-39-9 6-23 6-31-1-5 9-6 23-2 40-3-5-4-14-4-25Z" fill="#120d18"/><circle cx="41" cy="49" r="2.6" fill="#160f0b"/><circle cx="59" cy="49" r="2.6" fill="#160f0b"/><path d="M42 60c5 5 11 5 16 0" fill="none" stroke="#6e3328" stroke-width="3" stroke-linecap="round"/><path d="M35 39c4-2 8-2 11 0M54 39c3-2 7-2 11 0" stroke="#120d18" stroke-width="2.6" stroke-linecap="round"/><circle cx="27" cy="62" r="3.4" fill="#f6c177"/><circle cx="73" cy="62" r="3.4" fill="#f6c177"/></symbol>
+  <symbol id="av-rahul" viewBox="0 0 100 100"><rect width="100" height="100" fill="#99e5d6"/><circle cx="18" cy="18" r="16" fill="#fff" opacity=".3"/><path d="M19 100c4-18 15-27 31-27s27 9 31 27Z" fill="#0f766e"/><circle cx="50" cy="46" r="24" fill="#a96b42"/><path d="M27 42c2-17 11-26 23-26 13 0 22 9 23 26-8-8-15-11-23-11s-15 3-23 11Z" fill="#101418"/><circle cx="41" cy="48" r="2.6" fill="#1d130e"/><circle cx="59" cy="48" r="2.6" fill="#1d130e"/><path d="M41 60c6 6 12 6 18 0" fill="none" stroke="#6e3328" stroke-width="3" stroke-linecap="round"/><rect x="31" y="39" width="38" height="17" rx="8" fill="none" stroke="#123332" stroke-width="2.6"/><path d="M50 44v-3" stroke="#123332" stroke-width="2.6"/></symbol>
+  <symbol id="av-aisha" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffd6a5"/><circle cx="85" cy="20" r="16" fill="#fff" opacity=".35"/><path d="M20 100c4-17 15-25 30-25s26 8 30 25Z" fill="#b45309"/><path d="M24 78c-5-34 6-62 26-62s31 28 26 62c-8 7-16 10-26 10s-18-3-26-10Z" fill="#7c2d4e"/><ellipse cx="50" cy="50" rx="19" ry="23" fill="#d99a6c"/><path d="M31 45c3-13 10-19 19-19s16 6 19 19c-6-7-12-10-19-10s-13 3-19 10Z" fill="#7c2d4e"/><circle cx="43" cy="51" r="2.4" fill="#241612"/><circle cx="57" cy="51" r="2.4" fill="#241612"/><path d="M43 62c4 4 10 4 14 0" fill="none" stroke="#8a4030" stroke-width="2.8" stroke-linecap="round"/><circle cx="50" cy="35" r="3" fill="#f6c177"/></symbol>
+  <symbol id="av-pawcat" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a2d4a"/><circle cx="20" cy="20" r="2.4" fill="#fff"/><circle cx="82" cy="16" r="2" fill="#fff"/><circle cx="88" cy="72" r="2.4" fill="#fff"/><path d="M28 38 22 16l20 12ZM72 38l6-22-20 12Z" fill="#3d4066"/><path d="M30 34 27 23l11 7ZM70 34l3-11-11 7Z" fill="#f0a6c0"/><ellipse cx="50" cy="56" rx="29" ry="26" fill="#454a75"/><circle cx="39" cy="54" r="4" fill="#a7f3d0"/><circle cx="61" cy="54" r="4" fill="#a7f3d0"/><circle cx="39" cy="54" r="1.7" fill="#111827"/><circle cx="61" cy="54" r="1.7" fill="#111827"/><path d="M46 64h8l-4 5Z" fill="#f0a6c0"/><path d="M50 69c-2 4-7 5-11 2M50 69c2 4 7 5 11 2M18 62h14M20 72l13-3M82 62H68M80 72l-13-3" stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Pawx Chat home"><svg><use href="#i-paw"/></svg></a>
+    <a class="brand" href="#top">Pawx Chat</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="dlbtn" href="https://github.com/pawxdev/pawx-releases/releases/latest/download/PawxChat.apk">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="left">
+        <span class="badge">Private · Fast · Yours</span>
+        <h1>Chat freely.<br><span class="grad">Stay private.</span></h1>
+        <p class="sub">Messages only you and your friend can read. Calls, status, stickers, GIFs and 90 GB hidden cloud storage — all in one light app.</p>
+        <div class="cta">
+          <a class="big main" href="https://github.com/pawxdev/pawx-releases/releases/latest/download/PawxChat.apk"><svg class="ic"><use href="#i-download"/></svg>Download for Android</a>
+          <a class="big ghost" href="#features">See Features</a>
+        </div>
+        <div class="meta">Version 8.0 · 3.5 MB · Free forever · No ads</div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phdr"><svg class="paw"><use href="#i-paw"/></svg><span>Chats</span><svg class="ic orbit"><use href="#i-orbit"/></svg></div>
+        <div class="stories">
+          <div class="st" style="--d:0.00s"><svg><use href="#av-sarah"/></svg></div>
+          <div class="st" style="--d:0.35s"><svg><use href="#av-david"/></svg></div>
+          <div class="st" style="--d:0.70s"><svg><use href="#av-jessica"/></svg></div>
+          <div class="st" style="--d:1.05s"><svg><use href="#av-rahul"/></svg></div>
+          <div class="st" style="--d:1.40s"><svg><use href="#av-aisha"/></svg></div>
+        </div>
+        <div class="search"><svg class="ic"><use href="#i-search"/></svg>Search chats</div>
+        <div class="chips"><span class="chip on">All</span><span class="chip">Friends</span><span class="chip">Work</span><span class="chip">Archive</span></div>
+        <div class="row"><div class="av"><svg><use href="#av-sarah"/></svg></div><div><div class="rname">Sarah</div><div class="rsub">typing<span class="typing"><i></i><i></i><i></i></span></div></div><div class="rtime"><div class="t">6:42 PM</div><div class="unread">2</div></div></div>
+        <div class="row"><div class="av"><svg><use href="#av-david"/></svg></div><div><div class="rname">David Williams</div><div class="rsub">Voice · 0:42<span class="miniwave"><i style="height:7px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:8px"></i></span></div></div><div class="rtime"><div class="t">5:18 PM</div></div></div>
+        <div class="row"><div class="av"><svg><use href="#av-group"/></svg></div><div><div class="rname">Work Group</div><div class="rsub">Jessica: Meeting moved</div></div><div class="rtime"><div class="t">4:03 PM</div><div class="unread">5</div></div></div>
+        <div class="row"><div class="av"><svg><use href="#av-mom"/></svg></div><div><div class="rname">Mom</div><div class="rsub">Photo</div></div><div class="rtime"><div class="t">Yesterday</div></div></div>
+        <div class="bnav">
+          <svg class="ic"><use href="#i-users"/></svg>
+          <svg class="ic"><use href="#i-phone"/></svg>
+          <svg class="ic on"><use href="#i-chat"/></svg>
+          <svg class="ic"><use href="#i-user"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2>Everything you need.<br><span class="grad">Nothing you don't.</span></h2>
+      <p class="lead">A full chat app in just 3.5 MB — private by design, smooth on any phone, and free forever.</p>
+      <div class="feats">
+        <div class="feat"><div class="fic" style="background:rgba(53,133,201,.2);color:#62b4ff"><svg class="ic"><use href="#i-lock"/></svg></div><div class="ft">End-to-End Private</div><div class="fs">Only sender and receiver can read your messages. Not even us. Screenshots are blocked for everyone.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(50,213,131,.18);color:#32d583"><svg class="ic"><use href="#i-phone"/></svg></div><div class="ft">Clear Calls</div><div class="fs">Voice, video and group calls with screen share — and the call keeps going clearly in the background.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(158,119,237,.2);color:#b692f6"><svg class="ic"><use href="#i-cloud"/></svg></div><div class="ft">90 GB Cloud</div><div class="fs">Hidden storage across your own Drive accounts. Files stay encrypted and play inside the app.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(246,112,199,.18);color:#f670c7"><svg class="ic"><use href="#i-image"/></svg></div><div class="ft">132 Wallpapers</div><div class="fs">Code-made designs for every chat, plus bubble colours, dark and light themes.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(253,176,34,.18);color:#fdb022"><svg class="ic"><use href="#i-music"/></svg></div><div class="ft">Status with Music</div><div class="fs">Photo, video, text, voice and layout status — add a song from the free music library.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(45,212,191,.18);color:#2dd4bf"><svg class="ic"><use href="#i-smile"/></svg></div><div class="ft">Stickers &amp; GIFs</div><div class="fs">Meme stickers, animated GIFs you can send as a sticker, and make your own from photos or video.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(98,180,255,.18);color:#62b4ff"><svg class="ic"><use href="#i-shield"/></svg></div><div class="ft">Two-Step Verification</div><div class="fs">A PIN on top of your password, with email OTP recovery. App lock and Saved Messages lock stay separate.</div></div>
+        <div class="feat"><div class="fic" style="background:rgba(240,166,192,.18);color:#f0a6c0"><svg class="ic"><use href="#i-globe"/></svg></div><div class="ft">24 Languages</div><div class="fs">Hindi, Marathi, Bengali, Tamil, Telugu and many more — switch instantly, right-to-left included.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section id="screenshots" class="shots">
+    <div class="wrap">
+      <div class="kicker">Screenshots</div>
+      <h2>Premium look.<br><span class="grad">Feather-light feel.</span></h2>
+      <div class="shot-grid">
+        <figure class="shot">
+          <div class="phone" aria-hidden="true">
+            <div class="phdr"><svg class="paw"><use href="#i-paw"/></svg><span>Chats</span><svg class="ic orbit"><use href="#i-orbit"/></svg></div>
+            <div class="stories">
+              <div class="st" style="--d:1.75s"><svg><use href="#av-sarah"/></svg></div>
+              <div class="st" style="--d:2.10s"><svg><use href="#av-david"/></svg></div>
+              <div class="st" style="--d:2.45s"><svg><use href="#av-jessica"/></svg></div>
+              <div class="st" style="--d:2.80s"><svg><use href="#av-rahul"/></svg></div>
+            </div>
+            <div class="search"><svg class="ic"><use href="#i-search"/></svg>Search chats</div>
+            <div class="row"><div class="av"><svg><use href="#av-sarah"/></svg></div><div><div class="rname">Sarah</div><div class="rsub">See you at 7!</div></div><div class="rtime"><div class="unread">2</div></div></div>
+            <div class="row"><div class="av"><svg><use href="#av-david"/></svg></div><div><div class="rname">David Williams</div><div class="rsub">Voice message · 0:42</div></div></div>
+            <div class="row"><div class="av"><svg><use href="#av-group"/></svg></div><div><div class="rname">Work Group</div><div class="rsub">Jessica: Meeting moved</div></div><div class="rtime"><div class="unread">5</div></div></div>
+            <div class="row"><div class="av"><svg><use href="#av-mom"/></svg></div><div><div class="rname">Mom</div><div class="rsub">Photo</div></div></div>
+            <div class="bnav"><svg class="ic"><use href="#i-users"/></svg><svg class="ic"><use href="#i-phone"/></svg><svg class="ic on"><use href="#i-chat"/></svg><svg class="ic"><use href="#i-user"/></svg></div>
+          </div>
+          <figcaption>Chats</figcaption><div class="cap">Stories, filters and a floating nav</div>
+        </figure>
+        <figure class="shot">
+          <div class="phone" aria-hidden="true" style="background:radial-gradient(circle at 20% 15%,rgba(0,255,204,.14),transparent 50%),radial-gradient(circle at 85% 30%,rgba(255,0,170,.12),transparent 50%),linear-gradient(160deg,#0f2027,#203a43,#2c5364)">
+            <div class="phdr"><span style="font-size:22px">‹</span><span style="display:flex;align-items:center;gap:10px"><span class="av" style="width:38px;height:38px"><svg><use href="#av-sarah"/></svg></span><span style="text-align:left;line-height:1.1">Sarah<small style="display:block;font-size:11px;color:#7ee2a8;font-weight:800">online</small></span></span><svg class="ic" style="color:#fff"><use href="#i-phone"/></svg></div>
+            <div style="margin-top:17px">
+              <div style="--d:0.00s" class="bub them">Hey! Did you try the new Pawx Chat?<span class="bt">6:40 PM</span></div>
+              <div style="--d:0.45s" class="bub me">Yes! Messages are fully private here.<span class="bt">6:41 PM ✓✓</span></div>
+              <div style="--d:0.90s" class="bub them">And the wallpapers look amazing.<span class="bt">6:41 PM</span></div>
+              <div style="--d:1.35s" class="bub me">132 designs, all made with code.<span class="bt">6:42 PM ✓✓</span></div>
+              <div style="--d:1.80s" class="bub them">Call me when you are free?<span class="bt">6:42 PM</span></div>
+            </div>
+            <div class="bub them typing-bub" style="--d:2.35s"><i></i><i></i><i></i></div>
+            <div class="composer"><div class="comp-in">Message</div><div class="send"><svg class="ic"><use href="#i-send"/></svg></div></div>
+          </div>
+          <figcaption>Conversation</figcaption><div class="cap">Encrypted bubbles on your wallpaper</div>
+        </figure>
+        <figure class="shot">
+          <div class="phone" aria-hidden="true">
+            <div class="phdr"><span style="font-size:22px">‹</span><span>Status</span><span style="width:24px"></span></div>
+            <div class="status-img" style="margin-top:18px">
+              <span class="orb" style="width:74px;height:74px;left:18px;top:24px"></span>
+              <span class="orb" style="width:42px;height:42px;right:26px;top:64px;animation-delay:.7s"></span>
+              <span class="orb" style="width:28px;height:28px;left:42px;bottom:44px;animation-delay:1.2s"></span>
+              <span class="note" style="right:30px;top:26px;font-size:27px;font-weight:900">♪</span>
+              <span class="note" style="left:28px;bottom:92px;animation-delay:.9s;width:42px;height:42px;font-size:21px;font-weight:900">♪</span>
+              <span class="status-face"><svg><use href="#av-sarah"/></svg></span>
+            </div>
+            <div class="music-bar">
+              <div class="music-cover"><svg class="ic"><use href="#i-music"/></svg></div>
+              <div>
+                <div class="rname" style="font-size:14px">Morning Light</div>
+                <div class="wave" aria-hidden="true">
+                  <i style="height:10px"></i><i style="height:16px"></i><i class="on" style="height:22px"></i><i class="on" style="height:14px"></i><i class="on" style="height:26px"></i><i class="on" style="height:18px"></i><i class="on" style="height:24px"></i><i class="on" style="height:12px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:14px"></i>
+                </div>
+              </div>
+              <svg class="ic" style="margin-left:auto;color:#fff"><use href="#i-play"/></svg>
+            </div>
+            <div class="row" style="margin-top:14px"><div class="av"><svg><use href="#av-jessica"/></svg></div><div><div class="rname">My Status</div><div class="rsub">Just now · 24 views</div></div></div>
+          </div>
+          <figcaption>Status + Music</figcaption><div class="cap">Add a song to any status</div>
+        </figure>
+        <figure class="shot">
+          <div class="phone" aria-hidden="true">
+            <div class="phdr"><span style="font-size:22px">‹</span><span>Cloud Storage</span><span style="width:24px"></span></div>
+            <div class="cloud-hero" style="margin-top:18px">
+              <div class="big-n">90 GB</div>
+              <div class="sm">34.2 GB used · 6 accounts connected</div>
+              <div class="bar"><i style="width:38%"></i></div>
+            </div>
+            <div class="acc"><div class="av" style="background:linear-gradient(140deg,#3585c9,#1d6cb4)">P</div><div><div class="an">pawxofficial@gmail.com</div><div class="as">12.4 GB of 15 GB</div></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="acc"><div class="av" style="background:linear-gradient(140deg,#f670c7,#dd2590)">A</div><div><div class="an">backup@gmail.com</div><div class="as">9.1 GB of 15 GB</div></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="acc"><div class="av" style="background:linear-gradient(140deg,#32d583,#039855)">A</div><div><div class="an">photos@gmail.com</div><div class="as">7.8 GB of 15 GB</div></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="acc"><div class="av" style="background:linear-gradient(140deg,#fdb022,#dc6803)">A</div><div><div class="an">videos@gmail.com</div><div class="as">4.9 GB of 15 GB</div></div><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          </div>
+          <figcaption>Hidden Cloud</figcaption><div class="cap">6 Drive accounts, one storage</div>
+        </figure>
+        <figure class="shot">
+          <div class="phone" aria-hidden="true">
+            <div class="phdr"><span style="font-size:22px">‹</span><span>Chat Wallpaper</span><span style="width:24px"></span></div>
+            <div class="wall-grid">
+              <div class="wall on" style="--d:0.0s;background:radial-gradient(circle at 20% 20%,rgba(0,255,204,.4),transparent 55%),radial-gradient(circle at 82% 30%,rgba(255,0,170,.35),transparent 55%),linear-gradient(160deg,#0f2027,#2c5364)"><span>Aurora</span></div>
+              <div class="wall" style="--d:0.4s;background:linear-gradient(180deg,#ff9966,#ff5e62,#6a3093)"><span>Sunset</span></div>
+              <div class="wall" style="--d:0.8s;background:linear-gradient(180deg,#1a2980,#26d0ce)"><span>Ocean</span></div>
+              <div class="wall" style="--d:1.2s;background:#141519 radial-gradient(rgba(255,255,255,.2) 2px,transparent 2.6px) 0 0/20px 20px"><span>Dots</span></div>
+              <div class="wall" style="--d:1.6s;background:repeating-radial-gradient(circle at 0 50%,#10222e,#10222e 12px,#1d4e6b 13px,#1d4e6b 24px)"><span>Waves</span></div>
+              <div class="wall" style="--d:2.0s;background:radial-gradient(circle at 15% 20%,#9e77ed,transparent 58%),radial-gradient(circle at 85% 82%,#dd2590,transparent 58%),#160b2e"><span>Mesh</span></div>
+              <div class="wall" style="--d:2.4s;background:linear-gradient(140deg,#f670c7,#9e77ed,#62b4ff)"><span>Candy</span></div>
+              <div class="wall" style="--d:2.8s;background:linear-gradient(160deg,#0b3d2e,#12805c,#5eead4)"><span>Mint</span></div>
+              <div class="wall" style="--d:3.2s;background:radial-gradient(ellipse at 30% 40%,rgba(105,65,198,.55),transparent 58%),radial-gradient(ellipse at 76% 72%,rgba(8,123,255,.45),transparent 58%),#04040c"><span>Galaxy</span></div>
+            </div>
+          </div>
+          <figcaption>Wallpapers</figcaption><div class="cap">132 code-made designs</div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install">
+    <div class="wrap">
+      <div class="kicker">How to install</div>
+      <h2>Ready in <span class="grad">one minute.</span></h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Download the app</h3><p>Tap the Download button on this page. The Pawx Chat APK (3.5 MB) will save to your phone.</p></div>
+        <div class="step"><div class="num">2</div><h3>Allow install</h3><p>Open the downloaded file. If Android asks, allow installs from your browser — this is normal for apps outside the Play Store.</p></div>
+        <div class="step"><div class="num">3</div><h3>Sign up &amp; chat</h3><p>Create your account with username, Gmail and a unique User ID. Verify with the email code and start chatting.</p></div>
+      </div>
+      <div class="note"><b>Updates:</b> Pawx Chat checks for new versions inside the app. When an update is ready, you will see an Update button in the app — one tap and you are on the latest version, no need to revisit this page.</div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="wrap priv">
+      <div style="flex:1;min-width:0">
+        <div class="kicker">Privacy</div>
+        <h2>Your chats belong<br><span class="grad">to you. Only you.</span></h2>
+        <p class="lead">Pawx Chat is built so that nobody in the middle — not even us — can read what you send.</p>
+        <div class="priv-list">
+          <div class="priv-item"><div class="fic" style="background:rgba(53,133,201,.2);color:#62b4ff"><svg class="ic"><use href="#i-lock"/></svg></div><div><h3>End-to-end encrypted</h3><p>Messages, media and files are locked on your phone and unlocked only on your friend's phone.</p></div></div>
+          <div class="priv-item"><div class="fic" style="background:rgba(246,112,199,.18);color:#f670c7"><svg class="ic"><use href="#i-eyeoff"/></svg></div><div><h3>Screenshots blocked</h3><p>Nobody can screenshot your chats. There is no setting to turn this off — off means off, for everyone.</p></div></div>
+          <div class="priv-item"><div class="fic" style="background:rgba(50,213,131,.18);color:#32d583"><svg class="ic"><use href="#i-key"/></svg></div><div><h3>Your keys, your cloud</h3><p>Cloud files are encrypted before upload and stored in your own Drive accounts. Even opening Drive shows nothing readable.</p></div></div>
+          <div class="priv-item"><div class="fic" style="background:rgba(253,176,34,.18);color:#fdb022"><svg class="ic"><use href="#i-shield"/></svg></div><div><h3>No ads, no tracking</h3><p>No advertisements, no selling your data. The app is light on battery and storage too.</p></div></div>
+        </div>
+      </div>
+      <div class="shield-art" aria-hidden="true"><svg><use href="#i-shield"/></svg></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="kicker">FAQ</div>
+      <h2>Questions, <span class="grad">answered.</span></h2>
+      <div class="faq">
+        <details>
+          <summary>Is Pawx Chat really free?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Yes. Downloading and using Pawx Chat is free, with no ads. Features like calls, status, stickers and cloud storage are included.</p>
+        </details>
+        <details>
+          <summary>Which phones does it work on?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Any Android phone. The app is only 3.5 MB and is designed to stay fast and light on battery, even on budget phones.</p>
+        </details>
+        <details>
+          <summary>How do I find my friends?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Every account gets a unique User ID. Share yours, or search for a friend's User ID to start chatting from anywhere. Your email is never shown to other users.</p>
+        </details>
+        <details>
+          <summary>What is the 90 GB hidden cloud storage?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>You can connect up to 6 of your own Google Drive accounts (15 GB free each) inside the app. Saved files are encrypted and stored there, play inside the app without filling phone storage, and come back even if you reinstall.</p>
+        </details>
+        <details>
+          <summary>How do updates work?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>The app checks for new versions and shows an Update button inside the app. You can also always download the latest version from this page.</p>
+        </details>
+        <details>
+          <summary>I need help. Who do I contact?<svg class="ic"><use href="#i-chev"/></svg></summary>
+          <p>Use Help and Support inside the app, or email us at <a href="mailto:pawxofficial@gmail.com">pawxofficial@gmail.com</a>. We read every message.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" id="support">
+    <div class="wrap">
+      <div class="kicker">Get Pawx Chat</div>
+      <h2>Chat freely.<br><span class="grad">Stay private.</span></h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Download free for Android and bring your friends along.</p>
+      <div class="cta">
+        <a class="big main" href="https://github.com/pawxdev/pawx-releases/releases/latest/download/PawxChat.apk"><svg class="ic"><use href="#i-download"/></svg>Download for Android</a>
+      </div>
+      <div class="meta">Version 8.0 · 3.5 MB · Free forever</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top" aria-label="Pawx Chat home"><svg><use href="#i-paw"/></svg></a>
+      <a class="brand" href="#top">Pawx Chat</a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:pawxofficial@gmail.com">Support</a>
+      </nav>
+    </div>
+    <p class="copy">Private. Fast. Yours.<br>
+    Support: <a href="mailto:pawxofficial@gmail.com">pawxofficial@gmail.com</a> · Music in status uses free tracks by Kevin MacLeod (CC BY 4.0).<br>
+    © 2026 Pawx Chat. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
